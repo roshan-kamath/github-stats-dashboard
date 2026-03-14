@@ -1,0 +1,80 @@
+/* ---- Skeleton loader ---- */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.skel {
+  border-radius: 6px;
+  animation: shimmer 1.4s infinite linear;
+  background: linear-gradient(
+    90deg,
+    var(--bg3) 25%,
+    var(--bg2) 50%,
+    var(--bg3) 75%
+  );
+  background-size: 1200px 100%;
+}
+
+.skeleton-wrapper { padding-top: 4px; }
+
+/* Profile row */
+.skeleton-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.skel-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.skel-lines {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.skel-line { height: 14px; border-radius: 4px; }
+
+/* Stat cards */
+.skeleton-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.skel-card {
+  height: 80px;
+  border-radius: 10px;
+}
+
+/* Charts */
+.skeleton-charts {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.skel-chart {
+  height: 220px;
+  border-radius: 10px;
+}
+
+/* Table */
+.skel-table {
+  height: 240px;
+  border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .skeleton-cards  { grid-template-columns: repeat(2, 1fr); }
+  .skeleton-charts { grid-template-columns: 1fr; }
+}

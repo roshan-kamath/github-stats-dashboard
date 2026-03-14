@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Stats Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>DevStats</span>
+      </div>
+      <form id="search-form" class="search-form">
+        <input id="search-input" type="text" placeholder="Search any GitHub username..." autocomplete="off" spellcheck="false" />
+        <button type="submit">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+      </form>
+    </header>
+
+    <main class="main-content">
+      <!-- Hero -->
+      <div id="hero" class="hero">
+        <div class="hero-icon">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        </div>
+        <h2>Explore any GitHub profile</h2>
+        <p>Contribution heatmap, language stats, commit activity and a shareable Wrapped card.</p>
+        <div class="hero-examples">
+          <span>Try:</span>
+          <button class="example-btn" onclick="searchUser('torvalds')">torvalds</button>
+          <button class="example-btn" onclick="searchUser('sindresorhus')">sindresorhus</button>
+          <button class="example-btn" onclick="searchUser('gaearon')">gaearon</button>
+        </div>
+      </div>
+
+      <!-- Error state -->
+      <div id="error-msg" class="error-msg hidden">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p id="error-text">Something went wrong</p>
+      </div>
+
+      <!-- Skeleton loader -->
+      <div id="skeleton" class="skeleton-wrapper hidden">
+        <div class="skeleton-profile">
+          <div class="skel skel-avatar"></div>
+          <div class="skel-lines">
+            <div class="skel skel-line" style="width:180px;height:22px"></div>
+            <div class="skel skel-line" style="width:110px;height:14px;margin-top:6px"></div>
+            <div class="skel skel-line" style="width:260px;height:14px;margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="skeleton-cards">
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+          <div class="skel skel-card"></div>
+        </div>
+        <div class="skeleton-charts">
+          <div class="skel skel-chart"></div>
+          <div class="skel skel-chart"></div>
+        </div>
+        <div class="skel skel-table"></div>
+        <div class="skel skel-table" style="height:120px;margin-top:16px"></div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dashboard" class="dashboard hidden">
+
+        <!-- Profile -->
+        <section class="profile-section">
+          <img id="avatar" src="" alt="avatar" class="avatar" />
+          <div class="profile-info">
+            <div class="profile-top">
+              <h2 id="profile-name"></h2>
+              <a id="profile-link" href="#" target="_blank" rel="noopener" class="profile-gh-link">
+                View on GitHub
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>
+            </div>
+            <code id="profile-login" class="profile-login"></code>
+            <p id="profile-bio" class="profile-bio"></p>
+            <div id="profile-meta" class="profile-meta"></div>
+          </div>
+        </section>
+
+        <!-- Stat cards -->
+        <section id="stat-cards" class="stat-cards"></section>
+
+        <!-- Charts -->
+        <section class="charts-row">
+          <div class="chart-card">
+            <h3>Top languages</h3>
+            <div class="lang-container"><canvas id="lang-chart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Commits <span class="chart-sub">last 30 days</span></h3>
+            <div class="commit-container"><canvas id="commit-chart"></canvas></div>
+          </div>
+        </section>
+
+        <!-- Heatmap -->
+        <section class="heatmap-card">
+          <div class="heatmap-header">
+            <h3>Contribution activity</h3>
+            <span id="heatmap-total" class="heatmap-note"></span>
+          </div>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+          <div class="heatmap-legend">
+            <span class="legend-label">Less</span>
+            <span class="hm-cell lv0 legend-cell"></span>
+            <span class="hm-cell lv1 legend-cell"></span>
+            <span class="hm-cell lv2 legend-cell"></span>
+            <span class="hm-cell lv3 legend-cell"></span>
+            <span class="hm-cell lv4 legend-cell"></span>
+            <span class="legend-label">More</span>
+          </div>
+        </section>
+
+        <!-- Repo table -->
+        <section class="table-card">
+          <h3>Top repositories <span class="chart-sub">by stars</span></h3>
+          <div class="table-wrapper">
+            <table class="repo-table">
+              <thead>
+                <tr><th>Repository</th><th>Language</th><th>Stars</th><th>Forks</th><th>Updated</th></tr>
+              </thead>
+              <tbody id="repo-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Wrapped -->
+        <section id="wrapped-section" class="wrapped-section hidden">
+          <div class="wrapped-top-row">
+            <div>
+              <h3>GitHub Wrapped</h3>
+              <p class="chart-sub" style="font-size:13px;margin-top:2px">Your year in code — shareable card</p>
+            </div>
+            <button id="wrapped-download-btn" class="download-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download card
+            </button>
+          </div>
+          <div id="wrapped-card" class="wrapped-card"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    function searchUser(name) {
+      document.getElementById('search-input').value = name
+      document.getElementById('search-form').dispatchEvent(new Event('submit'))
+    }
+  </script>
+</body>
+</html>
